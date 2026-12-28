@@ -1,24 +1,62 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
 import { ArrowRight, HandHeart, LockKeyhole, Mail } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
-    if (!email.trim() || !password.trim()) {
+    if (!email.trim() || !password) {
       setError("Please enter both your email and password.");
       return;
     }
 
-    setError("Authentication will be connected in the next step.");
+    setIsLoading(true);
+
+    try {
+      const { error: signInError } = await authClient.signIn.email({
+        email: email.trim(),
+        password,
+      });
+
+      if (signInError) {
+        setError(signInError.message || "Unable to sign in. Please try again.");
+        return;
+      }
+
+      const { data: tokenData, error: tokenError } =
+        await authClient.token();
+
+      if (tokenError || !tokenData?.token) {
+        await authClient.signOut();
+        setError(
+          tokenError?.message ||
+            "Sign-in succeeded, but we couldn't retrieve your authentication token. Please try again."
+        );
+        return;
+      }
+
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError(
+        "Something went wrong while signing in. Please check your connection and try again."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -67,7 +105,10 @@ export default function LoginPage() {
                 <Mail size={18} className="text-[#6B756F]" />
                 <input
                   id="email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  required
                   placeholder="you@example.com"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
@@ -84,7 +125,10 @@ export default function LoginPage() {
                 <LockKeyhole size={18} className="text-[#6B756F]" />
                 <input
                   id="password"
+                  name="password"
                   type="password"
+                  autoComplete="current-password"
+                  required
                   placeholder="Enter your password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
@@ -94,16 +138,18 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              <p role="alert" aria-live="polite" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
                 {error}
               </p>
             )}
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#174B38] py-3.5 font-semibold text-white transition hover:bg-[#103A2B]"
+              disabled={isLoading}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#174B38] py-3.5 font-semibold text-white transition hover:bg-[#103A2B] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Sign In <ArrowRight size={18} />
+              {isLoading ? "Signing in..." : "Sign In"}
+              {!isLoading && <ArrowRight size={18} />}
             </button>
           </form>
 

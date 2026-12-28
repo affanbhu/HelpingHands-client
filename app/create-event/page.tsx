@@ -1,7 +1,9 @@
 "use client";
 
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, CalendarDays, HandHeart, Image, MapPin } from "lucide-react";
 
 const eventTypes = [
@@ -24,7 +26,16 @@ export default function CreateEventPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const today = new Date().toLocaleDateString("en-CA");
+  const [today, setToday] = useState("");
+
+  useEffect(() => {
+    const localDate = new Date();
+    const year = localDate.getFullYear();
+    const month = String(localDate.getMonth() + 1).padStart(2, "0");
+    const day = String(localDate.getDate()).padStart(2, "0");
+
+    setToday(`${year}-${month}-${day}`);
+  }, []);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,7 +70,8 @@ export default function CreateEventPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F8F7F0] px-5 py-12">
+    <ProtectedRoute>
+      <main className="min-h-screen bg-[#F8F7F0] px-5 py-12">
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#174B38] hover:text-[#103A2B]">
           <ArrowLeft size={17} /> Back to Home
@@ -190,6 +202,7 @@ export default function CreateEventPage() {
           </button>
         </form>
       </div>
-    </main>
+      </main>
+    </ProtectedRoute>
   );
 }

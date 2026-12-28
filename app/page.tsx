@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -87,38 +88,12 @@ const eventTypes = [
 ];
 
 export default async function Home() {
+  await connection();
   const events = await getHomeEvents();
 
   return (
     <main className="min-h-screen">
-      <header className="sticky top-0 z-50 border-b border-[#E5E9E3] bg-[#F8F7F0]/95 backdrop-blur">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#174B38] text-white">
-              <HeartHandshake size={23} />
-            </div>
-            <span className="text-xl font-extrabold tracking-tight text-[#174B38]">
-              HelpingHands<span className="text-[#E9A23B]">.</span>
-            </span>
-          </Link>
 
-          <div className="hidden items-center gap-8 text-sm font-semibold text-[#505B54] md:flex">
-            <Link href="/" className="text-[#174B38]">Home</Link>
-            <Link href="/upcoming-events" className="transition hover:text-[#174B38]">Upcoming Events</Link>
-            <Link href="/#about" className="transition hover:text-[#174B38]">About Us</Link>
-            <Link href="/#contact" className="transition hover:text-[#174B38]">Contact</Link>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link href="/login" className="hidden rounded-full px-5 py-2.5 text-sm font-bold text-[#174B38] transition hover:bg-[#E7EDE5] sm:block">
-              Login
-            </Link>
-            <Link href="/register" className="rounded-full bg-[#174B38] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2B]">
-              Get Started
-            </Link>
-          </div>
-        </nav>
-      </header>
 
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">

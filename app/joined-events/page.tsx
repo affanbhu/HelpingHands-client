@@ -1,9 +1,11 @@
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import Link from "next/link";
 import { HeartHandshake } from "lucide-react";
 
 export default function JoinedEventsPage() {
   return (
-    <main className="min-h-screen bg-[#F8F7F0] px-5 py-16">
+    <ProtectedRoute>
+      <main className="min-h-screen bg-[#F8F7F0] px-5 py-16">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#E9A23B]">
@@ -42,6 +44,7 @@ export default function JoinedEventsPage() {
           </Link>
         </section>
       </div>
-    </main>
+      </main>
+    </ProtectedRoute>
   );
 }

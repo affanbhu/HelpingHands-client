@@ -84,28 +84,7 @@ export default function UpcomingEventsPage() {
 
   return (
     <main className="min-h-screen bg-[#F8F7F0]">
-      <header className="sticky top-0 z-50 border-b border-[#E5E9E3] bg-[#F8F7F0]/95 backdrop-blur">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link href="/" className="text-xl font-extrabold text-[#174B38]">
-            HelpingHands<span className="text-[#E9A23B]">.</span>
-          </Link>
 
-          <div className="flex items-center gap-5 text-sm font-semibold">
-            <Link href="/" className="text-[#6B756F] hover:text-[#174B38]">
-              Home
-            </Link>
-            <Link href="/upcoming-events" className="text-[#174B38]">
-              Upcoming Events
-            </Link>
-            <Link
-              href="/login"
-              className="rounded-full bg-[#174B38] px-5 py-2.5 text-white transition hover:bg-[#103A2B]"
-            >
-              Login
-            </Link>
-          </div>
-        </nav>
-      </header>
 
       <section className="bg-[#174B38] px-6 py-20 text-white">
         <div className="mx-auto max-w-7xl">

@@ -1,9 +1,11 @@
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, HandHeart, PlusCircle } from "lucide-react";
 
 export default function ManageEventsPage() {
   return (
-    <main className="min-h-screen bg-[#F8F7F0] px-5 py-12">
+    <ProtectedRoute>
+      <main className="min-h-screen bg-[#F8F7F0] px-5 py-12">
       <div className="mx-auto max-w-6xl">
         <Link
           href="/"
@@ -66,6 +68,7 @@ export default function ManageEventsPage() {
           </Link>
         </section>
       </div>
-    </main>
+      </main>
+    </ProtectedRoute>
   );
 }
