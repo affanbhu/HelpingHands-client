@@ -252,7 +252,7 @@ export default function Home() {
           </div>
         </div>
         <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 px-6 pt-6 text-center text-xs text-white/50">
-          © {new Date().getFullYear()} HelpingHands. Made with care for our communities.
+          © 2026 HelpingHands. Made with care for our communities.
         </div>
       </footer>
     </main>
