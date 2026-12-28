@@ -1,120 +1,84 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
   CalendarDays,
   MapPin,
   Users,
-  Heart,
-  Leaf,
-  GraduationCap,
-  HandHeart,
+  HeartHandshake,
 } from "lucide-react";
 
-const events = [
-  {
-    id: 1,
-    title: "Green Dhaka Tree Plantation",
-    category: "Environment",
-    date: "January 10, 2027",
-    location: "Bashundhara, Dhaka",
-    description:
-      "Help make our city greener by planting trees and creating a healthier environment for future generations.",
-    details:
-      "Join local volunteers for a meaningful tree plantation initiative in Dhaka. Together, we will plant trees, raise environmental awareness, and encourage residents to protect green spaces. Every volunteer can help create a healthier and more sustainable community.",
-    icon: Leaf,
-    color: "bg-green-100 text-green-700",
-    organizer: "HelpingHands Community",
-  },
-  {
-    id: 2,
-    title: "Winter Clothing Distribution",
-    category: "Community Care",
-    date: "January 15, 2027",
-    location: "Mirpur, Dhaka",
-    description:
-      "Join volunteers to distribute warm clothes to families who need extra support this winter.",
-    details:
-      "Help families facing the winter cold by collecting, organizing, and distributing warm clothing. Your participation can bring comfort and support to people who need it most.",
-    icon: Heart,
-    color: "bg-orange-100 text-orange-700",
-    organizer: "HelpingHands Community",
-  },
-  {
-    id: 3,
-    title: "Community Clean-up Drive",
-    category: "Environment",
-    date: "January 20, 2027",
-    location: "Gulshan, Dhaka",
-    description:
-      "Work together to clean public spaces and inspire a cleaner, healthier neighborhood.",
-    details:
-      "Be part of a neighborhood clean-up initiative. Volunteers will work together to collect waste, improve shared public spaces, and encourage responsible waste management.",
-    icon: Leaf,
-    color: "bg-green-100 text-green-700",
-    organizer: "HelpingHands Community",
-  },
-  {
-    id: 4,
-    title: "Education for Every Child",
-    category: "Education",
-    date: "January 25, 2027",
-    location: "Uttara, Dhaka",
-    description:
-      "Support children's learning through educational activities, books, and mentoring.",
-    details:
-      "Support children's education by participating in learning activities, sharing educational resources, and helping young learners build confidence and knowledge.",
-    icon: GraduationCap,
-    color: "bg-blue-100 text-blue-700",
-    organizer: "HelpingHands Community",
-  },
-  {
-    id: 5,
-    title: "Food Distribution Program",
-    category: "Community Care",
-    date: "February 2, 2027",
-    location: "Dhanmondi, Dhaka",
-    description:
-      "Help prepare and distribute food packages to individuals and families in need.",
-    details:
-      "Join volunteers in preparing and distributing food packages to individuals and families who need assistance. Your time and effort can make a meaningful difference.",
-    icon: HandHeart,
-    color: "bg-orange-100 text-orange-700",
-    organizer: "HelpingHands Community",
-  },
-  {
-    id: 6,
-    title: "Neighborhood Volunteer Meetup",
-    category: "Community",
-    date: "February 8, 2027",
-    location: "Banani, Dhaka",
-    description:
-      "Meet local volunteers, exchange ideas, and plan meaningful community activities.",
-    details:
-      "Connect with people who care about social development. Share ideas, discover volunteering opportunities, and plan future community initiatives together.",
-    icon: Users,
-    color: "bg-purple-100 text-purple-700",
-    organizer: "HelpingHands Community",
-  },
-];
+type Event = {
+  _id: string;
+  title: string;
+  description: string;
+  eventType: string;
+  thumbnailUrl: string;
+  location: string;
+  eventDate: string;
+  creatorEmail: string;
+};
 
 type EventDetailsPageProps = {
   params: Promise<{ id: string }>;
 };
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
 export default async function EventDetailsPage({
   params,
 }: EventDetailsPageProps) {
   const { id } = await params;
 
-  const event = events.find((item) => item.id === Number(id));
+  let event: Event | null = null;
+  let errorMessage = "";
 
-  if (!event) {
-    notFound();
+  try {
+    const response = await fetch(`${API_URL}/api/events/${id}`, {
+      cache: "no-store",
+    });
+
+    if (response.status === 404) {
+      errorMessage = "The event you're looking for doesn't exist.";
+    } else if (!response.ok) {
+      errorMessage = "Unable to load event details right now.";
+    } else {
+      const result = await response.json();
+      event = result.data;
+    }
+  } catch {
+    errorMessage = "Unable to connect to the server. Please try again later.";
   }
 
-  const Icon = event.icon;
+  if (!event) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#F8F7F0] px-6">
+        <div className="max-w-md text-center">
+          <h1 className="text-3xl font-extrabold text-[#174B38]">
+            Event Not Found
+          </h1>
+          <p className="mt-4 text-[#6B756F]">
+            {errorMessage || "This event could not be found."}
+          </p>
+          <Link
+            href="/upcoming-events"
+            className="mt-7 inline-flex rounded-lg bg-[#174B38] px-6 py-3 font-semibold text-white hover:bg-[#103A2B]"
+          >
+            Back to Upcoming Events
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  const formattedDate = new Date(event.eventDate).toLocaleDateString(
+    "en-US",
+    {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }
+  );
 
   return (
     <main className="min-h-screen bg-[#F8F7F0]">
@@ -154,8 +118,8 @@ export default async function EventDetailsPage({
             Back to Events
           </Link>
 
-          <span className={`inline-flex rounded-full px-4 py-2 text-xs font-bold ${event.color}`}>
-            {event.category}
+          <span className="inline-flex rounded-full bg-white/15 px-4 py-2 text-xs font-bold text-white">
+            {event.eventType}
           </span>
 
           <h1 className="mt-6 max-w-4xl text-4xl font-extrabold tracking-tight md:text-6xl">
@@ -170,19 +134,27 @@ export default async function EventDetailsPage({
 
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1fr_360px]">
         <div>
-          <div className="flex h-64 items-center justify-center rounded-3xl bg-[#E7EDE5] md:h-80">
-            <div className="flex h-32 w-32 items-center justify-center rounded-3xl bg-white shadow-sm">
-              <Icon size={64} className="text-[#174B38]" />
-            </div>
+          <div className="flex h-64 items-center justify-center overflow-hidden rounded-3xl bg-[#E7EDE5] md:h-80">
+            {event.thumbnailUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={event.thumbnailUrl}
+                alt={event.title}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex h-32 w-32 items-center justify-center rounded-3xl bg-white shadow-sm">
+                <HeartHandshake size={64} className="text-[#174B38]" />
+              </div>
+            )}
           </div>
 
           <div className="mt-10">
             <h2 className="text-2xl font-extrabold text-[#174B38]">
               About This Event
             </h2>
-
             <p className="mt-5 text-base leading-8 text-[#6B756F]">
-              {event.details}
+              {event.description}
             </p>
           </div>
 
@@ -190,7 +162,6 @@ export default async function EventDetailsPage({
             <h2 className="text-xl font-bold text-[#174B38]">
               Why Participate?
             </h2>
-
             <ul className="mt-5 space-y-4 text-sm leading-7 text-[#6B756F]">
               <li>✓ Make a positive impact in your community.</li>
               <li>✓ Connect with like-minded volunteers.</li>
@@ -212,7 +183,7 @@ export default async function EventDetailsPage({
                   Event Date
                 </p>
                 <p className="mt-1 font-semibold text-[#252B28]">
-                  {event.date}
+                  {formattedDate}
                 </p>
               </div>
             </div>
@@ -235,8 +206,8 @@ export default async function EventDetailsPage({
                 <p className="text-xs font-semibold uppercase text-[#9CA59F]">
                   Organizer
                 </p>
-                <p className="mt-1 font-semibold text-[#252B28]">
-                  {event.organizer}
+                <p className="mt-1 break-all font-semibold text-[#252B28]">
+                  {event.creatorEmail}
                 </p>
               </div>
             </div>
