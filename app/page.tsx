@@ -1,69 +1,260 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Heart,
+  Users,
+  CalendarDays,
+  MapPin,
+  Leaf,
+  HandHeart,
+  GraduationCap,
+  HeartHandshake,
+  Sprout,
+} from "lucide-react";
+
+const features = [
+  {
+    icon: Users,
+    title: "Join a Community",
+    description: "Connect with people who share your passion for making a difference.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Find Opportunities",
+    description: "Discover meaningful volunteering events happening near you.",
+  },
+  {
+    icon: Heart,
+    title: "Make an Impact",
+    description: "Turn your time and kindness into positive change for others.",
+  },
+];
+
+const eventTypes = [
+  { icon: Leaf, title: "Environment", description: "Tree planting and neighborhood cleanups" },
+  { icon: HandHeart, title: "Community Care", description: "Food distribution and social support" },
+  { icon: GraduationCap, title: "Education", description: "Learning opportunities for everyone" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen">
+      <header className="sticky top-0 z-50 border-b border-[#E5E9E3] bg-[#F8F7F0]/95 backdrop-blur">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#174B38] text-white">
+              <HeartHandshake size={23} />
+            </div>
+            <span className="text-xl font-extrabold tracking-tight text-[#174B38]">
+              HelpingHands<span className="text-[#E9A23B]">.</span>
+            </span>
+          </Link>
+
+          <div className="hidden items-center gap-8 text-sm font-semibold text-[#505B54] md:flex">
+            <Link href="/" className="text-[#174B38]">Home</Link>
+            <Link href="/upcoming-events" className="transition hover:text-[#174B38]">Upcoming Events</Link>
+            <Link href="/#about" className="transition hover:text-[#174B38]">About Us</Link>
+            <Link href="/#contact" className="transition hover:text-[#174B38]">Contact</Link>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link href="/login" className="hidden rounded-full px-5 py-2.5 text-sm font-bold text-[#174B38] transition hover:bg-[#E7EDE5] sm:block">
+              Login
+            </Link>
+            <Link href="/register" className="rounded-full bg-[#174B38] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2B]">
+              Get Started
+            </Link>
+          </div>
+        </nav>
+      </header>
+
+      <section className="relative overflow-hidden">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+          <div>
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#DCE6DC] bg-white px-4 py-2 text-sm font-semibold text-[#174B38]">
+              <Sprout size={17} className="text-[#E9A23B]" />
+              Small actions. Lasting impact.
+            </div>
+
+            <h1 className="max-w-xl text-5xl leading-[1.12] font-extrabold tracking-tight text-[#174B38] md:text-7xl">
+              Together, We Make a{" "}
+              <span className="text-[#E9A23B]">Difference.</span>
+            </h1>
+
+            <p className="mt-7 max-w-lg text-lg leading-8 text-[#6B756F]">
+              Be part of something meaningful. Discover local volunteering
+              opportunities, connect with passionate people, and help build a
+              better community.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link href="/upcoming-events" className="inline-flex items-center gap-2 rounded-full bg-[#174B38] px-7 py-4 font-bold text-white shadow-lg shadow-[#174B38]/15 transition hover:-translate-y-1 hover:bg-[#103A2B]">
+                Explore Events <ArrowRight size={19} />
+              </Link>
+              <Link href="/register" className="rounded-full border border-[#174B38]/20 bg-white px-7 py-4 font-bold text-[#174B38] transition hover:bg-[#E7EDE5]">
+                Become a Volunteer
+              </Link>
+            </div>
+
+            <div className="mt-12 flex items-center gap-4">
+              <div className="flex -space-x-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#F8F7F0] bg-[#DCE8D9] text-sm font-bold text-[#174B38]">V</div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#F8F7F0] bg-[#F5E2BD] text-sm font-bold text-[#174B38]">C</div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#F8F7F0] bg-[#D9E4EF] text-sm font-bold text-[#174B38]">H</div>
+              </div>
+              <p className="text-sm text-[#6B756F]">
+                <span className="font-bold text-[#252B28]">Be the change.</span>
+                <br />Start helping your community today.
+              </p>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="absolute -top-8 -right-5 h-36 w-36 rounded-full bg-[#E9A23B]/15 blur-2xl" />
+            <div className="relative overflow-hidden rounded-[2rem] bg-[#174B38] p-3 shadow-2xl shadow-[#174B38]/15">
+              <div className="flex min-h-[420px] flex-col justify-between rounded-[1.5rem] bg-gradient-to-br from-[#285F48] via-[#174B38] to-[#103A2B] p-8 text-white md:min-h-[490px]">
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wider">COMMUNITY IN ACTION</span>
+                  <Heart size={25} className="text-[#E9A23B]" />
+                </div>
+                <div>
+                  <div className="mb-7 flex h-36 items-center justify-center">
+                    <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-white/20 bg-white/10">
+                      <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#E9A23B] text-[#174B38]">
+                        <HandHeart size={55} />
+                      </div>
+                      <span className="absolute -top-3 -right-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#174B38]">
+                        <Leaf size={24} />
+                      </span>
+                    </div>
+                  </div>
+                  <h2 className="text-3xl font-extrabold leading-tight md:text-4xl">
+                    Every helping hand creates a brighter tomorrow.
+                  </h2>
+                  <p className="mt-4 max-w-sm leading-7 text-white/70">
+                    Your time, compassion, and effort can transform lives.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between border-t border-white/15 pt-5">
+                  <span className="text-sm font-semibold text-white/80">Together for good</span>
+                  <Heart size={20} className="text-[#E9A23B]" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[#E5E9E3] bg-white py-7">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 text-center md:grid-cols-4">
+          {[
+            ["01", "One Community"],
+            ["02", "Shared Purpose"],
+            ["03", "Real Action"],
+            ["04", "Lasting Change"],
+          ].map(([number, label]) => (
+            <div key={number}>
+              <p className="text-2xl font-extrabold text-[#174B38]">{number}</p>
+              <p className="mt-1 text-sm font-medium text-[#6B756F]">{label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="about" className="mx-auto max-w-7xl px-6 py-24">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <p className="text-sm font-bold tracking-[0.2em] text-[#E9A23B] uppercase">Why HelpingHands?</p>
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#174B38] md:text-5xl">
+            Good things happen when we work together.
+          </h2>
+          <p className="mt-5 leading-7 text-[#6B756F]">
+            We make it easier for people to discover opportunities, organize
+            activities, and create meaningful change in their communities.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {features.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <div key={feature.title} className="rounded-3xl border border-[#E5E9E3] bg-white p-8 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#174B38]/5">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E7EDE5] text-[#174B38]">
+                  <Icon size={27} />
+                </div>
+                <h3 className="mt-6 text-xl font-bold text-[#174B38]">{feature.title}</h3>
+                <p className="mt-3 leading-7 text-[#6B756F]">{feature.description}</p>
+              </div>
+            );
+          })}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="bg-[#174B38] py-24 text-white">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <p className="text-sm font-bold tracking-[0.2em] text-[#E9A23B] uppercase">Find Your Purpose</p>
+              <h2 className="mt-4 text-3xl font-extrabold md:text-5xl">Ways to make an impact.</h2>
+              <p className="mt-4 max-w-xl leading-7 text-white/65">Every community has needs. Find a cause that matters to you and take the first step.</p>
+            </div>
+            <Link href="/upcoming-events" className="inline-flex items-center gap-2 font-bold text-[#E9A23B] hover:gap-3">
+              Explore opportunities <ArrowRight size={19} />
+            </Link>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {eventTypes.map((event) => {
+              const Icon = event.icon;
+              return (
+                <div key={event.title} className="rounded-3xl border border-white/15 bg-white/5 p-8 transition hover:bg-white/10">
+                  <Icon size={34} className="text-[#E9A23B]" />
+                  <h3 className="mt-7 text-xl font-bold">{event.title}</h3>
+                  <p className="mt-3 leading-7 text-white/65">{event.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-24">
+        <div className="overflow-hidden rounded-[2rem] bg-[#E7EDE5] px-7 py-16 text-center md:px-16">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#174B38] text-white">
+            <HeartHandshake size={32} />
+          </div>
+          <h2 className="mx-auto mt-7 max-w-2xl text-3xl font-extrabold tracking-tight text-[#174B38] md:text-5xl">
+            Your community needs you. Are you ready?
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl leading-7 text-[#6B756F]">
+            Join HelpingHands and become part of a community that believes
+            everyone can make a difference.
+          </p>
+          <Link href="/register" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#174B38] px-8 py-4 font-bold text-white transition hover:bg-[#103A2B]">
+            Join HelpingHands <ArrowRight size={19} />
+          </Link>
+        </div>
+      </section>
+
+      <footer id="contact" className="bg-[#103A2B] py-12 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 md:flex-row md:items-center">
+          <div>
+            <Link href="/" className="flex items-center gap-2 text-xl font-extrabold">
+              <HeartHandshake size={25} className="text-[#E9A23B]" />
+              HelpingHands<span className="text-[#E9A23B]">.</span>
+            </Link>
+            <p className="mt-3 text-sm text-white/60">Together, We Make a Difference.</p>
+          </div>
+          <div className="flex flex-wrap gap-6 text-sm text-white/70">
+            <Link href="/" className="hover:text-white">Home</Link>
+            <Link href="/upcoming-events" className="hover:text-white">Upcoming Events</Link>
+            <Link href="/login" className="hover:text-white">Login</Link>
+            <Link href="/register" className="hover:text-white">Register</Link>
+          </div>
+        </div>
+        <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 px-6 pt-6 text-center text-xs text-white/50">
+          © {new Date().getFullYear()} HelpingHands. Made with care for our communities.
+        </div>
+      </footer>
+    </main>
   );
 }
