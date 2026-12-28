@@ -8,89 +8,55 @@ import {
   CalendarDays,
   MapPin,
   Search,
-  Leaf,
-  Heart,
-  GraduationCap,
-  HandHeart,
-  Users,
+  HeartHandshake,
 } from "lucide-react";
 
-const events = [
-  {
-    id: 1,
-    title: "Green Dhaka Tree Plantation",
-    category: "Environment",
-    date: "January 10, 2027",
-    location: "Bashundhara, Dhaka",
-    description: "Help make our city greener by planting trees and creating a healthier environment for future generations.",
-    icon: Leaf,
-    color: "bg-green-100 text-green-700",
-  },
-  {
-    id: 2,
-    title: "Winter Clothing Distribution",
-    category: "Community Care",
-    date: "January 15, 2027",
-    location: "Mirpur, Dhaka",
-    description: "Join volunteers to distribute warm clothes to families who need extra support this winter.",
-    icon: Heart,
-    color: "bg-orange-100 text-orange-700",
-  },
-  {
-    id: 3,
-    title: "Community Clean-up Drive",
-    category: "Environment",
-    date: "January 20, 2027",
-    location: "Gulshan, Dhaka",
-    description: "Work together to clean public spaces and inspire a cleaner, healthier neighborhood.",
-    icon: Leaf,
-    color: "bg-green-100 text-green-700",
-  },
-  {
-    id: 4,
-    title: "Education for Every Child",
-    category: "Education",
-    date: "January 25, 2027",
-    location: "Uttara, Dhaka",
-    description: "Support children's learning through educational activities, books, and mentoring.",
-    icon: GraduationCap,
-    color: "bg-blue-100 text-blue-700",
-  },
-  {
-    id: 5,
-    title: "Food Distribution Program",
-    category: "Community Care",
-    date: "February 2, 2027",
-    location: "Dhanmondi, Dhaka",
-    description: "Help prepare and distribute food packages to individuals and families in need.",
-    icon: HandHeart,
-    color: "bg-orange-100 text-orange-700",
-  },
-  {
-    id: 6,
-    title: "Neighborhood Volunteer Meetup",
-    category: "Community",
-    date: "February 8, 2027",
-    location: "Banani, Dhaka",
-    description: "Meet local volunteers, exchange ideas, and plan meaningful community activities.",
-    icon: Users,
-    color: "bg-purple-100 text-purple-700",
-  },
-];
+type Event = {
+  _id: string;
+  title: string;
+  description: string;
+  eventType: string;
+  thumbnailUrl: string;
+  location: string;
+  eventDate: string;
+};
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
 export default function UpcomingEventsPage() {
+  const [events, setEvents] = useState<Event[]>([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const [currentYear, setCurrentYear] = useState(2026);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
-  }, []);
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+    async function fetchEvents() {
+      try {
+        const response = await fetch(`${API_URL}/api/events`);
+
+        if (!response.ok) {
+          throw new Error("Unable to retrieve upcoming events.");
+        }
+
+        const result = await response.json();
+        setEvents(result.data || []);
+      } catch {
+        setError("Unable to load events. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchEvents();
+  }, []);
 
   const categories = [
     "All",
-    ...Array.from(new Set(events.map((event) => event.category))),
+    ...Array.from(new Set(events.map((event) => event.eventType))),
   ];
 
   const filteredEvents = events.filter((event) => {
@@ -103,10 +69,18 @@ export default function UpcomingEventsPage() {
 
     const matchesCategory =
       selectedCategory === "All" ||
-      event.category === selectedCategory;
+      event.eventType === selectedCategory;
 
     return matchesSearch && matchesCategory;
   });
+
+  function formatDate(date: string) {
+    return new Date(date).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  }
 
   return (
     <main className="min-h-screen bg-[#F8F7F0]">
@@ -181,11 +155,9 @@ export default function UpcomingEventsPage() {
           </p>
         </div>
 
-        {/* Search and category filters */}
         <div className="mb-10 grid gap-4 rounded-2xl border border-[#E5E9E3] bg-white p-5 md:grid-cols-[1fr_240px]">
           <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 py-3">
             <Search size={20} className="shrink-0 text-[#174B38]" />
-
             <input
               type="text"
               value={searchTerm}
@@ -208,61 +180,76 @@ export default function UpcomingEventsPage() {
           </select>
         </div>
 
-        {/* Event cards */}
-        {filteredEvents.length > 0 ? (
+        {loading ? (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredEvents.map((event) => {
-              const Icon = event.icon;
-
-              return (
-                <article
-                  key={event.id}
-                  className="group overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#174B38]/10"
-                >
-                  <div className="flex h-48 items-center justify-center bg-[#E7EDE5]">
+            {[1, 2, 3].map((item) => (
+              <div
+                key={item}
+                className="h-96 animate-pulse rounded-3xl bg-white"
+              />
+            ))}
+          </div>
+        ) : error ? (
+          <div className="rounded-3xl border border-red-200 bg-white px-6 py-16 text-center">
+            <p className="text-sm text-red-600">{error}</p>
+          </div>
+        ) : filteredEvents.length > 0 ? (
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredEvents.map((event) => (
+              <article
+                key={event._id}
+                className="group overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#174B38]/10"
+              >
+                <div className="flex h-48 items-center justify-center overflow-hidden bg-[#E7EDE5]">
+                  {event.thumbnailUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={event.thumbnailUrl}
+                      alt={event.title}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
                     <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-white shadow-sm">
-                      <Icon size={48} className="text-[#174B38]" />
+                      <HeartHandshake size={48} className="text-[#174B38]" />
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-7">
+                  <span className="inline-flex rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700">
+                    {event.eventType}
+                  </span>
+
+                  <h3 className="mt-4 text-xl font-bold text-[#174B38] transition group-hover:text-[#E9A23B]">
+                    {event.title}
+                  </h3>
+
+                  <p className="mt-3 min-h-20 text-sm leading-7 text-[#6B756F]">
+                    {event.description}
+                  </p>
+
+                  <div className="mt-5 space-y-3 border-t border-[#E5E9E3] pt-5 text-sm text-[#6B756F]">
+                    <div className="flex items-center gap-2">
+                      <CalendarDays size={17} className="text-[#174B38]" />
+                      {formatDate(event.eventDate)}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <MapPin size={17} className="text-[#174B38]" />
+                      {event.location}
                     </div>
                   </div>
 
-                  <div className="p-7">
-                    <span
-                      className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ${event.color}`}
-                    >
-                      {event.category}
-                    </span>
-
-                    <h3 className="mt-4 text-xl font-bold text-[#174B38] transition group-hover:text-[#E9A23B]">
-                      {event.title}
-                    </h3>
-
-                    <p className="mt-3 min-h-20 text-sm leading-7 text-[#6B756F]">
-                      {event.description}
-                    </p>
-
-                    <div className="mt-5 space-y-3 border-t border-[#E5E9E3] pt-5 text-sm text-[#6B756F]">
-                      <div className="flex items-center gap-2">
-                        <CalendarDays size={17} className="text-[#174B38]" />
-                        {event.date}
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <MapPin size={17} className="text-[#174B38]" />
-                        {event.location}
-                      </div>
-                    </div>
-
-                    <Link
-                      href={`/upcoming-events/${event.id}`}
-                      className="mt-6 flex items-center justify-between rounded-xl bg-[#174B38] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#103A2B]"
-                    >
-                      View Event
-                      <ArrowRight size={18} />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
+                  <Link
+                    href={`/upcoming-events/${event._id}`}
+                    className="mt-6 flex items-center justify-between rounded-xl bg-[#174B38] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#103A2B]"
+                  >
+                    View Event
+                    <ArrowRight size={18} />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         ) : (
           <div className="rounded-3xl border border-dashed border-[#C8D3C9] bg-white px-6 py-16 text-center">
@@ -273,7 +260,9 @@ export default function UpcomingEventsPage() {
             </h3>
 
             <p className="mt-2 text-sm text-[#6B756F]">
-              Try another search term or select a different category.
+              {events.length === 0
+                ? "There are no upcoming events yet. Check back soon!"
+                : "Try another search term or select a different category."}
             </p>
 
             <button
