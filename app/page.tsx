@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Heart,
@@ -11,6 +12,55 @@ import {
   HeartHandshake,
   Sprout,
 } from "lucide-react";
+
+
+interface HomeEvent {
+  _id: string;
+  title: string;
+  description: string;
+  eventType: string;
+  thumbnailUrl: string;
+  location: string;
+  eventDate: string;
+}
+
+export const instant = false;
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
+
+async function getHomeEvents(): Promise<HomeEvent[] | null> {
+  try {
+    const response = await fetch(`${API_URL}/api/events/home`, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Events API returned ${response.status}`);
+    }
+
+    const result: { success: boolean; data: HomeEvent[] } =
+      await response.json();
+
+    return Array.isArray(result.data) ? result.data.slice(0, 6) : [];
+  } catch (error) {
+    console.error("Failed to load homepage events:", error);
+    return null;
+  }
+}
+
+function formatEventDate(value: string): string {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Date to be announced";
+  }
+
+  return new Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
 
 const features = [
   {
@@ -36,7 +86,9 @@ const eventTypes = [
   { icon: GraduationCap, title: "Education", description: "Learning opportunities for everyone" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const events = await getHomeEvents();
+
   return (
     <main className="min-h-screen">
       <header className="sticky top-0 z-50 border-b border-[#E5E9E3] bg-[#F8F7F0]/95 backdrop-blur">
@@ -159,6 +211,108 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+
+      <section className="mx-auto max-w-7xl px-6 py-24">
+        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="text-sm font-bold tracking-[0.2em] text-[#E9A23B] uppercase">
+              Make a Difference
+            </p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#174B38] md:text-5xl">
+              Upcoming community events.
+            </h2>
+            <p className="mt-4 max-w-xl leading-7 text-[#6B756F]">
+              Discover real opportunities to volunteer, connect, and support your community.
+            </p>
+          </div>
+          <Link
+            href="/upcoming-events"
+            className="inline-flex items-center gap-2 font-bold text-[#174B38] transition hover:gap-3"
+          >
+            View all events <ArrowRight size={19} />
+          </Link>
+        </div>
+
+        {events === null ? (
+          <div className="rounded-3xl border border-[#E5E9E3] bg-white px-6 py-12 text-center">
+            <h3 className="text-xl font-bold text-[#174B38]">
+              Events are temporarily unavailable.
+            </h3>
+            <p className="mt-3 text-[#6B756F]">
+              Please try again later or visit the Upcoming Events page.
+            </p>
+            <Link
+              href="/upcoming-events"
+              className="mt-6 inline-flex rounded-full bg-[#174B38] px-6 py-3 font-bold text-white transition hover:bg-[#103A2B]"
+            >
+              Explore Events
+            </Link>
+          </div>
+        ) : events.length === 0 ? (
+          <div className="rounded-3xl border border-[#E5E9E3] bg-white px-6 py-12 text-center">
+            <CalendarDays size={36} className="mx-auto text-[#174B38]" />
+            <h3 className="mt-4 text-xl font-bold text-[#174B38]">
+              No upcoming events yet.
+            </h3>
+            <p className="mt-3 text-[#6B756F]">
+              Check back soon for new opportunities to make a difference.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {events.map((event) => (
+              <article
+                key={event._id}
+                className="overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#174B38]/5"
+              >
+                <div className="relative h-56 bg-[#E7EDE5]">
+                  <Image
+                    src={event.thumbnailUrl}
+                    alt={event.title}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+
+                <div className="p-6">
+                  <span className="inline-block rounded-full bg-[#E7EDE5] px-3 py-1 text-xs font-bold text-[#174B38]">
+                    {event.eventType}
+                  </span>
+
+                  <h3 className="mt-4 text-xl font-bold text-[#174B38]">
+                    {event.title}
+                  </h3>
+
+                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#6B756F]">
+                    {event.description}
+                  </p>
+
+                  <div className="mt-5 space-y-3 border-t border-[#E5E9E3] pt-5 text-sm text-[#6B756F]">
+                    <p className="flex items-center gap-2">
+                      <CalendarDays size={17} className="shrink-0 text-[#174B38]" />
+                      {formatEventDate(event.eventDate)}
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <MapPin size={17} className="shrink-0 text-[#174B38]" />
+                      <span className="line-clamp-1">{event.location}</span>
+                    </p>
+                  </div>
+
+                  <Link
+                    href={`/upcoming-events/${event._id}`}
+                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#174B38] transition hover:gap-3"
+                  >
+                    View Details <ArrowRight size={18} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section id="about" className="mx-auto max-w-7xl px-6 py-24">
