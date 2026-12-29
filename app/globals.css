@@ -34,3 +34,153 @@ a {
   background: #174B38;
   color: #FFFFFF;
 }
+
+/* Global dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111827;
+  --foreground: #F3F4F6;
+  --primary: #86C9A5;
+  --primary-dark: #174B38;
+  --accent: #F2B95F;
+  --muted: #A7B2AD;
+  --surface: #1F2937;
+  --border: #374151;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Adapt existing Tailwind color classes throughout the application */
+:root[data-theme="dark"] [class~="bg-[#F8F7F0]"] {
+  background-color: #111827 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-white"] {
+  background-color: #1F2937 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#E7EDE5]"] {
+  background-color: #293B35 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#F0F4EF]"] {
+  background-color: #293B35 !important;
+}
+
+:root[data-theme="dark"] [class~="border-[#E5E9E3]"],
+:root[data-theme="dark"] [class~="border-[#DCE5DC]"] {
+  border-color: #374151 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#252B28]"],
+:root[data-theme="dark"] [class~="text-[#505B54]"] {
+  color: #F3F4F6 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#6B756F]"] {
+  color: #A7B2AD !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#174B38]"] {
+  color: #A7D9BC !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#103A2B]"] {
+  color: #D1EBDD !important;
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background-color: #1F2937;
+  color: #F3F4F6;
+  border-color: #4B5563;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #9CA3AF;
+}
+
+:root[data-theme="dark"] ::selection {
+  background: #86C9A5;
+  color: #111827;
+}
+
+/* Global dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111827;
+  --foreground: #F3F4F6;
+  --primary: #86C9A5;
+  --primary-dark: #174B38;
+  --accent: #F2B95F;
+  --muted: #A7B2AD;
+  --surface: #1F2937;
+  --border: #374151;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Adapt existing Tailwind color classes throughout the application */
+:root[data-theme="dark"] [class~="bg-[#F8F7F0]"] {
+  background-color: #111827 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-white"] {
+  background-color: #1F2937 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#E7EDE5]"] {
+  background-color: #293B35 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#F0F4EF]"] {
+  background-color: #293B35 !important;
+}
+
+:root[data-theme="dark"] [class~="border-[#E5E9E3]"],
+:root[data-theme="dark"] [class~="border-[#DCE5DC]"] {
+  border-color: #374151 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#252B28]"],
+:root[data-theme="dark"] [class~="text-[#505B54]"] {
+  color: #F3F4F6 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#6B756F]"] {
+  color: #A7B2AD !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#174B38]"] {
+  color: #A7D9BC !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#103A2B]"] {
+  color: #D1EBDD !important;
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background-color: #1F2937;
+  color: #F3F4F6;
+  border-color: #4B5563;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #9CA3AF;
+}
+
+:root[data-theme="dark"] ::selection {
+  background: #86C9A5;
+  color: #111827;
+}

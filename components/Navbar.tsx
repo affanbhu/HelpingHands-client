@@ -16,6 +16,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const privateLinks = [
   {
@@ -104,6 +105,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           {isPending ? (
             <div
               className="h-10 w-28 animate-pulse rounded-full bg-[#E5E9E3]"
@@ -213,6 +215,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="border-t border-[#E5E9E3] bg-white px-5 py-5 shadow-lg md:hidden">
           <div className="flex flex-col gap-1">
+            <div className="flex justify-end py-2"><ThemeToggle /></div>
             <Link
               href="/"
               onClick={closeMobileMenu}
