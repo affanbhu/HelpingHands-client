@@ -1,4 +1,5 @@
 import Link from "next/link";
+import JoinEventButton from "@/components/events/JoinEventButton";
 import {
   ArrowLeft,
   ArrowRight,
@@ -196,13 +197,7 @@ export default async function EventDetailsPage({
               Interested in making a difference? Sign in to join this event.
             </p>
 
-            <Link
-              href="/login"
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#174B38] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#103A2B]"
-            >
-              Join This Event
-              <ArrowRight size={18} />
-            </Link>
+            <JoinEventButton eventId={event._id} />
           </div>
         </aside>
       </section>
