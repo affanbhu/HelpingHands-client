@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HelpingHands
 
-## Getting Started
+**Together, We Make a Difference.**
 
-First, run the development server:
+HelpingHands is a community-driven platform that connects volunteers with meaningful opportunities to support their communities.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Live Website
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[Add your deployed website URL here]
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Key Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **User Authentication:** Secure registration and login.
+2. **Discover Events:** Browse upcoming community events.
+3. **Create Events:** Organize volunteering activities.
+4. **Join Events:** Join events and track participation.
+5. **Manage Events:** Edit and delete events created by you.
+6. **User Dashboard:** View joined and created events.
+7. **Dark Mode:** Switch between light and dark themes.
+8. **Responsive Design:** Works on desktop, tablet, and mobile.
 
-## Learn More
+## Technologies Used
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Better Auth
+- Lucide React
+- Express.js
+- MongoDB
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Clone the repository:
 
-## Deploy on Vercel
+    git clone https://github.com/affanbhu/HelpingHands-client.git
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Navigate to the project:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    cd HelpingHands-client
+
+Install dependencies:
+
+    npm install
+
+Create a `.env.local` file and add:
+
+    NEXT_PUBLIC_API_URL=http://localhost:5001
+
+Start the development server:
+
+    npm run dev
+
+Open http://localhost:3000
+
+## Backend Repository
+
+https://github.com/affanbhu/HelpingHands-server
+
+## Developer
+
+**Affan Bhuiyan**
+
+GitHub: https://github.com/affanbhu
