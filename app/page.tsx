@@ -12,6 +12,8 @@ import {
   GraduationCap,
   HeartHandshake,
   Sprout,
+  Camera,
+  Mail,
 } from "lucide-react";
 
 
@@ -42,7 +44,7 @@ async function getHomeEvents(): Promise<HomeEvent[] | null> {
     const result: { success: boolean; data: HomeEvent[] } =
       await response.json();
 
-    return Array.isArray(result.data) ? result.data.slice(0, 6) : [];
+    return Array.isArray(result.data) ? result.data : [];
   } catch (error) {
     console.error("Failed to load homepage events:", error);
     return null;
@@ -361,6 +363,135 @@ export default async function Home() {
           <Link href="/register" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#174B38] px-8 py-4 font-bold text-white transition hover:bg-[#103A2B]">
             Join HelpingHands <ArrowRight size={19} />
           </Link>
+        </div>
+      </section>
+
+    
+      {/* Community Photo Gallery */}
+      <section id="gallery" className="mx-auto max-w-7xl px-6 py-24">
+        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="text-sm font-bold tracking-[0.2em] text-[#E9A23B] uppercase">
+              Moments That Matter
+            </p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#174B38] md:text-5xl">
+              Community in action.
+            </h2>
+            <p className="mt-4 max-w-xl leading-7 text-[#6B756F]">
+              Every photograph tells a story of kindness, teamwork, and people
+              coming together to create a positive change.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 font-semibold text-[#174B38]">
+            <Camera size={20} />
+            <span>Our community moments</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              src: "https://images.unsplash.com/photo-1593113598332-cd288d649433",
+              title: "Food Distribution",
+              description: "Sharing meals and supporting families.",
+            },
+            {
+              src: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09",
+              title: "Protecting Nature",
+              description: "Working together for a greener planet.",
+            },
+            {
+              src: "https://images.unsplash.com/photo-1559027615-cd4628902d4a",
+              title: "Community Support",
+              description: "Making a difference through teamwork.",
+            },
+            {
+              src: "https://images.unsplash.com/photo-1532629345422-7865b9ae9bbc",
+              title: "Giving Back",
+              description: "Every contribution can help someone.",
+            },
+            {
+              src: "https://images.unsplash.com/photo-1509062522246-3755977927d7",
+              title: "Education for All",
+              description: "Helping create brighter opportunities.",
+            },
+            {
+              src: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c",
+              title: "A Brighter Future",
+              description: "Building hope through small actions.",
+            },
+          ].map((photo) => (
+            <article
+              key={photo.title}
+              className="group relative h-72 overflow-hidden rounded-3xl bg-[#E7EDE5] shadow-sm"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.title}
+                fill
+                unoptimized
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+              <div className="absolute right-0 bottom-0 left-0 p-6 text-white">
+                <h3 className="text-xl font-bold">{photo.title}</h3>
+                <p className="mt-2 text-sm text-white/85">{photo.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Newsletter Subscription Design */}
+      <section className="mx-auto max-w-7xl px-6 pb-24">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#174B38] px-7 py-16 text-center text-white md:px-16">
+          <div className="absolute -top-20 -right-16 h-64 w-64 rounded-full bg-white/5" />
+          <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#E9A23B]/10" />
+
+          <div className="relative mx-auto max-w-2xl">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E9A23B] text-[#174B38]">
+              <Mail size={30} />
+            </div>
+
+            <p className="mt-7 text-sm font-bold tracking-[0.2em] text-[#E9A23B] uppercase">
+              Stay Connected
+            </p>
+
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight md:text-5xl">
+              Good news starts with you.
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-xl leading-7 text-white/75">
+              Stay inspired with community stories, upcoming volunteering
+              opportunities, and updates about the difference we're making together.
+            </p>
+
+            <div className="mx-auto mt-9 flex max-w-xl flex-col gap-3 rounded-2xl bg-white p-2 sm:flex-row">
+              <label htmlFor="newsletter-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="newsletter-email"
+                type="email"
+                disabled
+                placeholder="Enter your email address"
+                className="min-w-0 flex-1 rounded-xl px-4 py-3 text-[#252B28] outline-none disabled:cursor-not-allowed disabled:bg-white"
+              />
+              <button
+                type="button"
+                disabled
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E9A23B] px-7 py-3 font-bold text-[#174B38] opacity-90"
+              >
+                Subscribe
+                <ArrowRight size={18} />
+              </button>
+            </div>
+
+            <p className="mt-4 text-xs text-white/55">
+              Newsletter subscription is coming soon.
+            </p>
+          </div>
         </div>
       </section>
 
