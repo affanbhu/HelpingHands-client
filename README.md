@@ -6,7 +6,7 @@ HelpingHands is a community-driven platform that connects volunteers with meanin
 
 ## Live Website
 
-[Add your deployed website URL here]
+[https://helping-hands-client-eight.vercel.app](https://helping-hands-client-eight.vercel.app)
 
 ## Key Features
 
