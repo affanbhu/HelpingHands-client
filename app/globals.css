@@ -124,3 +124,14 @@ a {
   color: #86C9A5 !important;
   background-color: #293B35;
 }
+
+/* Theme toggle contrast */
+:root[data-theme="dark"] .theme-toggle {
+  background-color: #1F2937 !important;
+  color: #D1EBDD !important;
+  border-color: #4B5563 !important;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+  background-color: #293B35 !important;
+}

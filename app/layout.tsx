@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -24,8 +25,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <Script
+        id="theme-init"
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `(() => {
+            try {
+              const savedTheme = localStorage.getItem("helpinghands-theme");
+              document.documentElement.dataset.theme =
+                savedTheme === "dark" ? "dark" : "light";
+            } catch {
+              document.documentElement.dataset.theme = "light";
+            }
+          })();`,
+        }}
+      />
       <body className="min-h-full flex flex-col">
         <Navbar />
         <ToastViewport />
