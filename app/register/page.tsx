@@ -15,6 +15,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { showToast } from "@/lib/toast";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
@@ -158,10 +159,12 @@ export default function RegisterPage() {
         await authClient.token();
 
       if (tokenError || !tokenData?.token) {
+        showToast("Account created successfully. Please sign in.", "success");
         router.push("/login");
         return;
       }
 
+      showToast("Account created successfully!", "success");
       router.push("/");
       router.refresh();
     } catch {

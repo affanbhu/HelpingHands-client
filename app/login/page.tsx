@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { ArrowRight, HandHeart, LockKeyhole, Mail } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { showToast } from "@/lib/toast";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -48,6 +49,7 @@ export default function LoginPage() {
         return;
       }
 
+      showToast("Login successful! Welcome back.", "success");
       router.push("/");
       router.refresh();
     } catch {
