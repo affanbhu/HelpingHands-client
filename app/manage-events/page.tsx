@@ -422,9 +422,22 @@ function ManageEventsContent() {
         )}
 
         {isLoading ? (
-          <section className="rounded-3xl border border-[#E5E9E3] bg-white px-6 py-16 text-center shadow-sm" aria-live="polite">
-            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#DCE6DC] border-t-[#174B38]" />
-            <p className="mt-4 text-sm font-medium text-[#6B756F]">Loading your events...</p>
+          <section aria-label="Loading your events" aria-busy="true">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div key={index} className="animate-pulse overflow-hidden rounded-2xl border border-[#E5E9E3] bg-white shadow-sm">
+                  <div className="h-48 bg-[#E7EDE5]" />
+                  <div className="space-y-4 p-5">
+                    <div className="h-5 w-24 rounded-full bg-[#E7EDE5]" />
+                    <div className="h-6 w-3/4 rounded bg-[#E7EDE5]" />
+                    <div className="h-4 w-full rounded bg-[#E7EDE5]" />
+                    <div className="h-4 w-5/6 rounded bg-[#E7EDE5]" />
+                    <div className="h-4 w-2/3 rounded bg-[#E7EDE5]" />
+                    <div className="h-11 w-full rounded-xl bg-[#E7EDE5]" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
         ) : error ? (
           <section className="rounded-3xl border border-red-100 bg-white px-6 py-12 text-center shadow-sm">

@@ -159,12 +159,19 @@ export default function UpcomingEventsPage() {
         </div>
 
         {loading ? (
-          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading events" aria-busy="true">
             {[1, 2, 3].map((item) => (
-              <div
-                key={item}
-                className="h-96 animate-pulse rounded-3xl bg-white"
-              />
+              <div key={item} className="animate-pulse overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white">
+                <div className="h-52 bg-[#E7EDE5]" />
+                <div className="space-y-4 p-6">
+                  <div className="h-5 w-24 rounded-full bg-[#E7EDE5]" />
+                  <div className="h-6 w-3/4 rounded bg-[#E7EDE5]" />
+                  <div className="h-4 w-full rounded bg-[#E7EDE5]" />
+                  <div className="h-4 w-5/6 rounded bg-[#E7EDE5]" />
+                  <div className="h-4 w-2/3 rounded bg-[#E7EDE5]" />
+                  <div className="h-11 w-full rounded-xl bg-[#E7EDE5]" />
+                </div>
+              </div>
             ))}
           </div>
         ) : error ? (

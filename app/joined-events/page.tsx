@@ -86,10 +86,23 @@ function JoinedEventsContent() {
         </div>
 
         {loading ? (
-          <div className="flex min-h-64 items-center justify-center gap-3 text-[#174B38]">
-            <Loader2 className="animate-spin" size={25} />
-            <span className="font-medium">Loading your joined events...</span>
-          </div>
+          <section aria-label="Loading joined events" aria-busy="true">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div key={index} className="animate-pulse overflow-hidden rounded-2xl border border-[#E5E9E3] bg-white shadow-sm">
+                  <div className="h-48 bg-[#E7EDE5]" />
+                  <div className="space-y-4 p-5">
+                    <div className="h-5 w-24 rounded-full bg-[#E7EDE5]" />
+                    <div className="h-6 w-3/4 rounded bg-[#E7EDE5]" />
+                    <div className="h-4 w-full rounded bg-[#E7EDE5]" />
+                    <div className="h-4 w-5/6 rounded bg-[#E7EDE5]" />
+                    <div className="h-4 w-2/3 rounded bg-[#E7EDE5]" />
+                    <div className="h-11 w-full rounded-xl bg-[#E7EDE5]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         ) : error ? (
           <section className="rounded-2xl border border-red-200 bg-white p-10 text-center">
             <p className="text-red-700">{error}</p>

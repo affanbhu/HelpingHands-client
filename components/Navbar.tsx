@@ -20,6 +20,11 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const privateLinks = [
   {
+    label: "My Profile",
+    href: "/profile",
+    icon: UserRound,
+  },
+  {
     label: "Create Event",
     href: "/create-event",
     icon: PlusCircle,
