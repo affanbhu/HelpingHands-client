@@ -155,7 +155,7 @@ export default function CreateEventPage() {
         <div className="mx-auto max-w-3xl">
           <Link
             href="/"
-            className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#174B38] hover:text-[#103A2B]"
+            className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#174B38] transition hover:text-[#103A2B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A23B]"
           >
             <ArrowLeft size={17} /> Back to Home
           </Link>
@@ -170,7 +170,7 @@ export default function CreateEventPage() {
               Make a Difference
             </p>
 
-            <h1 className="text-3xl font-bold text-[#252B28] md:text-4xl">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[#252B28] md:text-4xl">
               Create a Volunteer Event
             </h1>
 
@@ -199,7 +199,7 @@ export default function CreateEventPage() {
                 placeholder="e.g. Community Food Distribution"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                className="w-full rounded-xl border border-[#E5E9E3] px-4 py-3 outline-none transition focus:border-[#174B38]"
+                className="w-full rounded-xl border border-[#E5E9E3] px-4 py-3 outline-none transition focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
               />
             </div>
 
@@ -218,7 +218,7 @@ export default function CreateEventPage() {
                 placeholder="Describe the purpose of your event and how volunteers can help..."
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
-                className="w-full resize-y rounded-xl border border-[#E5E9E3] px-4 py-3 outline-none transition focus:border-[#174B38]"
+                className="w-full resize-y rounded-xl border border-[#E5E9E3] px-4 py-3 outline-none transition focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
               />
             </div>
 
@@ -234,7 +234,7 @@ export default function CreateEventPage() {
                 required
                 value={eventType}
                 onChange={(event) => setEventType(event.target.value)}
-                className="w-full rounded-xl border border-[#E5E9E3] bg-white px-4 py-3 outline-none focus:border-[#174B38]"
+                className="w-full rounded-xl border border-[#E5E9E3] bg-white px-4 py-3 outline-none focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
               >
                 <option value="">Choose an event category</option>
                 {eventTypes.map((type) => (
@@ -260,7 +260,7 @@ export default function CreateEventPage() {
                 placeholder="https://example.com/event-image.jpg"
                 value={thumbnailUrl}
                 onChange={(event) => setThumbnailUrl(event.target.value)}
-                className="w-full rounded-xl border border-[#E5E9E3] px-4 py-3 outline-none transition focus:border-[#174B38]"
+                className="w-full rounded-xl border border-[#E5E9E3] px-4 py-3 outline-none transition focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
               />
             </div>
 
@@ -279,7 +279,7 @@ export default function CreateEventPage() {
                 placeholder="e.g. Bashundhara, Dhaka"
                 value={location}
                 onChange={(event) => setLocation(event.target.value)}
-                className="w-full rounded-xl border border-[#E5E9E3] px-4 py-3 outline-none transition focus:border-[#174B38]"
+                className="w-full rounded-xl border border-[#E5E9E3] px-4 py-3 outline-none transition focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
               />
             </div>
 
@@ -297,7 +297,7 @@ export default function CreateEventPage() {
                 required
                 value={eventDate}
                 onChange={(event) => setEventDate(event.target.value)}
-                className="w-full rounded-xl border border-[#E5E9E3] bg-white px-4 py-3 outline-none transition focus:border-[#174B38]"
+                className="w-full rounded-xl border border-[#E5E9E3] bg-white px-4 py-3 outline-none transition focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
               />
             </div>
 
@@ -322,7 +322,7 @@ export default function CreateEventPage() {
             <button
               type="submit"
               disabled={isSubmitting || !today || Boolean(success)}
-              className="w-full rounded-xl bg-[#174B38] px-6 py-4 font-semibold text-white transition hover:bg-[#103A2B] disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-[#174B38] px-6 py-4 font-semibold text-white transition hover:bg-[#103A2B] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
             >
               {isSubmitting ? "Creating Event..." : "Create Event"}
             </button>

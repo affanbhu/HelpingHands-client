@@ -27,12 +27,10 @@ export default function UpcomingEventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [currentYear, setCurrentYear] = useState(2026);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
 
     async function fetchEvents() {
       try {
@@ -119,7 +117,7 @@ export default function UpcomingEventsPage() {
               Volunteer Opportunities
             </p>
 
-            <h2 className="mt-3 text-3xl font-extrabold text-[#174B38] md:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#174B38] md:text-4xl">
               Upcoming Events
             </h2>
 
@@ -141,6 +139,7 @@ export default function UpcomingEventsPage() {
               type="text"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
+              aria-label="Search events by name, description, or location"
               placeholder="Search events by name, description, or location..."
               className="w-full bg-transparent text-sm text-[#252B28] outline-none placeholder:text-[#9CA59F]"
             />
@@ -177,7 +176,7 @@ export default function UpcomingEventsPage() {
             {filteredEvents.map((event) => (
               <article
                 key={event._id}
-                className="group overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#174B38]/10"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#174B38]/10"
               >
                 <div className="flex h-48 items-center justify-center overflow-hidden bg-[#E7EDE5]">
                   {event.thumbnailUrl ? (
@@ -194,7 +193,7 @@ export default function UpcomingEventsPage() {
                   )}
                 </div>
 
-                <div className="p-7">
+                <div className="flex flex-1 flex-col p-7">
                   <span className="inline-flex rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700">
                     {event.eventType}
                   </span>
@@ -221,7 +220,7 @@ export default function UpcomingEventsPage() {
 
                   <Link
                     href={`/upcoming-events/${event._id}`}
-                    className="mt-6 flex items-center justify-between rounded-xl bg-[#174B38] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#103A2B]"
+                    className="mt-auto flex items-center justify-between rounded-xl bg-[#174B38] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#103A2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                   >
                     View Event
                     <ArrowRight size={18} />

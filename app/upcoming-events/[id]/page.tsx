@@ -2,7 +2,6 @@ import Link from "next/link";
 import JoinEventButton from "@/components/events/JoinEventButton";
 import {
   ArrowLeft,
-  ArrowRight,
   CalendarDays,
   MapPin,
   Users,
@@ -57,7 +56,7 @@ export default async function EventDetailsPage({
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#F8F7F0] px-6">
         <div className="max-w-md text-center">
-          <h1 className="text-3xl font-extrabold text-[#174B38]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#174B38]">
             Event Not Found
           </h1>
           <p className="mt-4 text-[#6B756F]">
@@ -65,7 +64,7 @@ export default async function EventDetailsPage({
           </p>
           <Link
             href="/upcoming-events"
-            className="mt-7 inline-flex rounded-lg bg-[#174B38] px-6 py-3 font-semibold text-white hover:bg-[#103A2B]"
+            className="mt-7 inline-flex rounded-lg bg-[#174B38] px-6 py-3 font-semibold text-white transition hover:bg-[#103A2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
           >
             Back to Upcoming Events
           </Link>
@@ -91,7 +90,7 @@ export default async function EventDetailsPage({
         <div className="mx-auto max-w-7xl">
           <Link
             href="/upcoming-events"
-            className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-white/70 hover:text-white"
+            className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A23B]"
           >
             <ArrowLeft size={17} />
             Back to Events
@@ -113,7 +112,7 @@ export default async function EventDetailsPage({
 
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1fr_360px]">
         <div>
-          <div className="flex h-64 items-center justify-center overflow-hidden rounded-3xl bg-[#E7EDE5] md:h-80">
+          <div className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-3xl bg-[#E7EDE5]">
             {event.thumbnailUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -129,7 +128,7 @@ export default async function EventDetailsPage({
           </div>
 
           <div className="mt-10">
-            <h2 className="text-2xl font-extrabold text-[#174B38]">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#174B38]">
               About This Event
             </h2>
             <p className="mt-5 text-base leading-8 text-[#6B756F]">

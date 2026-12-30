@@ -244,7 +244,7 @@ function ManageEventsContent() {
       <div className="mx-auto max-w-6xl">
         <Link
           href="/"
-          className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#174B38] hover:text-[#103A2B]"
+          className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#174B38] transition hover:text-[#103A2B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A23B]"
         >
           <ArrowLeft size={17} /> Back to Home
         </Link>
@@ -260,7 +260,7 @@ function ManageEventsContent() {
               Organizer Dashboard
             </p>
 
-            <h1 className="text-3xl font-bold text-[#252B28] md:text-4xl">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[#252B28] md:text-4xl">
               Manage Your Events
             </h1>
 
@@ -275,7 +275,7 @@ function ManageEventsContent() {
               type="button"
               onClick={() => void loadEvents()}
               disabled={isLoading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE5DC] bg-white px-4 py-3 font-semibold text-[#174B38] transition hover:bg-[#F0F4EF] disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE5DC] bg-white px-4 py-3 font-semibold text-[#174B38] transition hover:bg-[#F0F4EF] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
             >
               <RefreshCw size={18} /> Refresh
             </button>
@@ -335,7 +335,7 @@ function ManageEventsContent() {
                   maxLength={120}
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38]"
+                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                 />
               </label>
 
@@ -346,7 +346,7 @@ function ManageEventsContent() {
                   maxLength={60}
                   value={form.eventType}
                   onChange={(e) => setForm({ ...form, eventType: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38]"
+                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                 />
               </label>
 
@@ -358,7 +358,7 @@ function ManageEventsContent() {
                   maxLength={3000}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38]"
+                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                 />
               </label>
 
@@ -369,7 +369,7 @@ function ManageEventsContent() {
                   type="url"
                   value={form.thumbnailUrl}
                   onChange={(e) => setForm({ ...form, thumbnailUrl: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38]"
+                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                 />
               </label>
 
@@ -380,7 +380,7 @@ function ManageEventsContent() {
                   maxLength={200}
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38]"
+                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                 />
               </label>
 
@@ -391,7 +391,7 @@ function ManageEventsContent() {
                   type="datetime-local"
                   value={form.eventDate}
                   onChange={(e) => setForm({ ...form, eventDate: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38]"
+                  className="mt-2 w-full rounded-xl border border-[#DCE5DC] px-4 py-3 font-normal outline-none focus:border-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                 />
               </label>
 
@@ -399,7 +399,7 @@ function ManageEventsContent() {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174B38] px-6 py-3 font-semibold text-white hover:bg-[#103A2B] disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174B38] px-6 py-3 font-semibold text-white hover:bg-[#103A2B] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                 >
                   {isSaving && <Loader2 size={17} className="animate-spin" />}
                   {isSaving ? "Saving..." : "Save Changes"}

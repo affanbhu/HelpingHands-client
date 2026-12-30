@@ -189,7 +189,7 @@ export default function RegisterPage() {
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#E9A23B]">
               Join Our Community
             </p>
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl">
+            <h1 className="text-4xl font-extrabold tracking-tight leading-tight md:text-5xl">
               Be the reason someone smiles today.
             </h1>
             <p className="mt-6 leading-7 text-white/75">
@@ -205,7 +205,7 @@ export default function RegisterPage() {
 
         <section className="flex flex-col justify-center p-8 md:p-12">
           <div className="mb-7">
-            <h2 className="text-3xl font-bold text-[#252B28]">
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#252B28]">
               Create your account
             </h2>
             <p className="mt-2 text-sm text-[#6B756F]">
@@ -221,7 +221,7 @@ export default function RegisterPage() {
               >
                 Full name
               </label>
-              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38]">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38] focus-within:ring-2 focus-within:ring-[#E9A23B]/40">
                 <User size={18} className="text-[#6B756F]" />
                 <input
                   id="name"
@@ -243,7 +243,7 @@ export default function RegisterPage() {
               >
                 Email address
               </label>
-              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38]">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38] focus-within:ring-2 focus-within:ring-[#E9A23B]/40">
                 <Mail size={18} className="text-[#6B756F]" />
                 <input
                   id="email"
@@ -327,7 +327,7 @@ export default function RegisterPage() {
                         type="button"
                         onClick={removePicture}
                         disabled={isLoading}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                       >
                         <X size={14} />
                         Remove
@@ -351,7 +351,7 @@ export default function RegisterPage() {
               >
                 Password
               </label>
-              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38]">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38] focus-within:ring-2 focus-within:ring-[#E9A23B]/40">
                 <LockKeyhole size={18} className="text-[#6B756F]" />
                 <input
                   id="password"
@@ -374,7 +374,7 @@ export default function RegisterPage() {
               >
                 Confirm password
               </label>
-              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38]">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38] focus-within:ring-2 focus-within:ring-[#E9A23B]/40">
                 <LockKeyhole size={18} className="text-[#6B756F]" />
                 <input
                   id="confirmPassword"
@@ -402,7 +402,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading || isUploading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#174B38] py-3.5 font-semibold text-white transition hover:bg-[#103A2B] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#174B38] py-3.5 font-semibold text-white transition hover:bg-[#103A2B] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
             >
               {isLoading ? "Creating account..." : "Create Account"}
               {!isLoading && <ArrowRight size={18} />}
@@ -413,7 +413,7 @@ export default function RegisterPage() {
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-[#174B38] hover:underline"
+              className="font-semibold text-[#174B38] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
             >
               Sign in
             </Link>
@@ -421,7 +421,7 @@ export default function RegisterPage() {
 
           <Link
             href="/"
-            className="mt-4 text-center text-sm text-[#6B756F] hover:text-[#174B38]"
+            className="mt-4 text-center text-sm text-[#6B756F] transition hover:text-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
           >
             ← Back to homepage
           </Link>

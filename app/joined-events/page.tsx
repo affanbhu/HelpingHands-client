@@ -76,7 +76,7 @@ function JoinedEventsContent() {
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#E9A23B]">
             Your volunteering journey
           </p>
-          <h1 className="text-3xl font-bold text-[#174B38] md:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#174B38] md:text-4xl">
             Joined Events
           </h1>
           <p className="mt-3 max-w-2xl text-[#6B756F]">
@@ -95,7 +95,7 @@ function JoinedEventsContent() {
             <p className="text-red-700">{error}</p>
             <button
               onClick={() => void loadEvents()}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#174B38] px-5 py-3 font-semibold text-white"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#174B38] px-5 py-3 font-semibold text-white transition hover:bg-[#103A2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
             >
               <RefreshCw size={16} /> Try Again
             </button>
@@ -114,7 +114,7 @@ function JoinedEventsContent() {
             </p>
             <Link
               href="/upcoming-events"
-              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#174B38] px-6 py-3 text-sm font-semibold text-white hover:bg-[#103A2B]"
+              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#174B38] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#103A2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
             >
               Explore Upcoming Events <ArrowRight size={17} />
             </Link>
@@ -169,7 +169,7 @@ function JoinedEventsContent() {
 
                   <Link
                     href={`/upcoming-events/${event._id}`}
-                    className="mt-auto flex items-center justify-center gap-2 rounded-xl bg-[#174B38] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2B]"
+                    className="mt-auto flex items-center justify-center gap-2 rounded-xl bg-[#174B38] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
                   >
                     View Event <ArrowRight size={17} />
                   </Link>

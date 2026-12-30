@@ -106,7 +106,7 @@ export default function LoginPage() {
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#E9A23B]">
               Welcome Back
             </p>
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl">
+            <h1 className="text-4xl font-extrabold tracking-tight leading-tight md:text-5xl">
               Every helping hand creates a brighter tomorrow.
             </h1>
             <p className="mt-6 leading-7 text-white/75">
@@ -122,7 +122,7 @@ export default function LoginPage() {
 
         <section className="flex flex-col justify-center p-8 md:p-12">
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-[#252B28]">
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#252B28]">
               Sign in to your account
             </h2>
             <p className="mt-2 text-sm text-[#6B756F]">
@@ -135,7 +135,7 @@ export default function LoginPage() {
               <label htmlFor="email" className="mb-2 block text-sm font-semibold text-[#252B28]">
                 Email address
               </label>
-              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38]">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38] focus-within:ring-2 focus-within:ring-[#E9A23B]/40">
                 <Mail size={18} className="text-[#6B756F]" />
                 <input
                   id="email"
@@ -155,7 +155,7 @@ export default function LoginPage() {
               <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#252B28]">
                 Password
               </label>
-              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38]">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5E9E3] px-4 focus-within:border-[#174B38] focus-within:ring-2 focus-within:ring-[#E9A23B]/40">
                 <LockKeyhole size={18} className="text-[#6B756F]" />
                 <input
                   id="password"
@@ -180,7 +180,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#174B38] py-3.5 font-semibold text-white transition hover:bg-[#103A2B] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#174B38] py-3.5 font-semibold text-white transition hover:bg-[#103A2B] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
             >
               {isLoading ? "Signing in..." : "Sign In"}
               {!isLoading && <ArrowRight size={18} />}
@@ -191,13 +191,13 @@ export default function LoginPage() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isLoading}
-            className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl border border-[#E5E9E3] py-3.5 font-semibold text-[#252B28] transition hover:bg-[#F8F7F0] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl border border-[#E5E9E3] py-3.5 font-semibold text-[#252B28] transition hover:bg-[#F8F7F0] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
           >
             <svg aria-hidden="true" viewBox="0 0 48 48" className="h-5 w-5">
-              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
-              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 37.96 46.98 31.8 46.98 24.55Z"/>
-              <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19Z"/>
-              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
+              <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4.1 6v5h6.6c3.9-3.6 6.1-8.8 6.1-14.7z"/>
+              <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2C9.2 39.5 16 44 24 44z"/>
+              <path fill="#FBBC05" d="M12.6 27.8c-.4-1.2-.7-2.5-.7-3.8s.2-2.6.7-3.8V15H5.8C4.6 17.7 4 20.7 4 24s.6 6.3 1.8 9l6.8-5.2z"/>
+              <path fill="#EA4335" d="M24 9.6c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 3.6 29.5 2 24 2 16 2 9.2 6.5 5.8 15l6.8 5.2C14.2 15.4 18.7 9.6 24 9.6z"/>
             </svg>
             Continue with Google
           </button>
@@ -210,12 +210,12 @@ export default function LoginPage() {
 
           <Link
             href="/register"
-            className="w-full rounded-xl border border-[#174B38] py-3.5 text-center font-semibold text-[#174B38] transition hover:bg-[#E7EDE5]"
+            className="w-full rounded-xl border border-[#174B38] py-3.5 text-center font-semibold text-[#174B38] transition hover:bg-[#E7EDE5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
           >
             Create an account
           </Link>
 
-          <Link href="/" className="mt-6 text-center text-sm text-[#6B756F] hover:text-[#174B38]">
+          <Link href="/" className="mt-6 text-center text-sm text-[#6B756F] transition hover:text-[#174B38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]">
             ← Back to homepage
           </Link>
         </section>
