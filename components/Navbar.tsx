@@ -131,7 +131,7 @@ export default function Navbar() {
                       <UserRound size={19} />
                     </span>
                   )}
-                  <span className="max-w-28 truncate text-sm font-semibold text-[#174B38]">
+                  <span className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[#103A2B] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                     {user.name || "My Account"}
                   </span>
                   <ChevronDown

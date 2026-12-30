@@ -202,9 +202,6 @@ export default async function EventDetailsPage({
         </aside>
       </section>
 
-      <footer className="bg-[#103A2B] px-6 py-8 text-center text-sm text-white/60">
-        © 2026 HelpingHands. Together, We Make a Difference.
-      </footer>
     </main>
   );
 }

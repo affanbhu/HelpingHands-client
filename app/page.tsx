@@ -364,26 +364,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer id="contact" className="bg-[#103A2B] py-12 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 md:flex-row md:items-center">
-          <div>
-            <Link href="/" className="flex items-center gap-2 text-xl font-extrabold">
-              <HeartHandshake size={25} className="text-[#E9A23B]" />
-              HelpingHands<span className="text-[#E9A23B]">.</span>
-            </Link>
-            <p className="mt-3 text-sm text-white/60">Together, We Make a Difference.</p>
-          </div>
-          <div className="flex flex-wrap gap-6 text-sm text-white/70">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <Link href="/upcoming-events" className="hover:text-white">Upcoming Events</Link>
-            <Link href="/login" className="hover:text-white">Login</Link>
-            <Link href="/register" className="hover:text-white">Register</Link>
-          </div>
-        </div>
-        <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 px-6 pt-6 text-center text-xs text-white/50">
-          © 2026 HelpingHands. Made with care for our communities.
-        </div>
-      </footer>
     </main>
   );
 }
