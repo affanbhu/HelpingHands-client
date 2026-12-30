@@ -44,6 +44,7 @@ export default function CreateEventPage() {
   const [location, setLocation] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [today, setToday] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -61,6 +62,7 @@ export default function CreateEventPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setSuccess("");
 
     if (
       !title.trim() ||
@@ -130,8 +132,13 @@ export default function CreateEventPage() {
         return;
       }
 
-      router.push(`/upcoming-events/${result.data.eventId}`);
-      router.refresh();
+      setSuccess(
+        "Event created successfully! Redirecting to Upcoming Events..."
+      );
+
+      window.setTimeout(() => {
+        router.push("/upcoming-events");
+      }, 1500);
     } catch (error) {
       console.error("Create event error:", error);
       setError(
@@ -294,6 +301,15 @@ export default function CreateEventPage() {
               />
             </div>
 
+            {success && (
+              <p
+                role="status"
+                className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-800"
+              >
+                {success}
+              </p>
+            )}
+
             {error && (
               <p
                 role="alert"
@@ -305,7 +321,7 @@ export default function CreateEventPage() {
 
             <button
               type="submit"
-              disabled={isSubmitting || !today}
+              disabled={isSubmitting || !today || Boolean(success)}
               className="w-full rounded-xl bg-[#174B38] px-6 py-4 font-semibold text-white transition hover:bg-[#103A2B] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "Creating Event..." : "Create Event"}
