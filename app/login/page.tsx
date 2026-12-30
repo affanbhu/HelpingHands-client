@@ -10,6 +10,17 @@ import { showToast } from "@/lib/toast";
 export default function LoginPage() {
   const router = useRouter();
 
+  function getSafeCallbackURL() {
+    const callbackURL = new URLSearchParams(window.location.search).get("callbackURL");
+
+    return callbackURL &&
+      callbackURL.startsWith("/") &&
+      !callbackURL.startsWith("//") &&
+      !callbackURL.includes("\\")
+      ? callbackURL
+      : "/";
+  }
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -50,7 +61,7 @@ export default function LoginPage() {
       }
 
       showToast("Login successful! Welcome back.", "success");
-      router.push("/");
+      router.replace(getSafeCallbackURL());
       router.refresh();
     } catch {
       setError(
@@ -69,7 +80,7 @@ export default function LoginPage() {
     try {
       const result = await authClient.signIn.social({
         provider: "google",
-        callbackURL: window.location.origin,
+        callbackURL: `${window.location.origin}${getSafeCallbackURL()}`,
       });
 
       if (result.error) {
