@@ -70,7 +70,7 @@ export default function Navbar() {
   const closeMobileMenu = () => setMobileOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E5E9E3] bg-[#F8F7F0]/95 shadow-sm backdrop-blur">
+    <header className="site-navbar sticky top-0 z-50 border-b border-[#E5E9E3] bg-[#F8F7F0]/95 shadow-sm backdrop-blur">
       <nav
         aria-label="Main navigation"
         className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8"
@@ -91,13 +91,13 @@ export default function Navbar() {
         <div className="hidden items-center gap-8 md:flex">
           <Link
             href="/"
-            className="text-sm font-semibold text-[#505B54] transition hover:text-[#174B38]"
+            className="site-nav-link text-sm font-semibold text-[#505B54] transition hover:text-[#174B38]"
           >
             Home
           </Link>
           <Link
             href="/upcoming-events"
-            className="flex items-center gap-2 text-sm font-semibold text-[#505B54] transition hover:text-[#174B38]"
+            className="site-nav-link flex items-center gap-2 text-sm font-semibold text-[#505B54] transition hover:text-[#174B38]"
           >
             <CalendarDays size={17} />
             Upcoming Events
@@ -219,14 +219,14 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={closeMobileMenu}
-              className="rounded-lg px-3 py-3 text-sm font-semibold text-[#505B54] hover:bg-[#E7EDE5]"
+              className="site-nav-link rounded-lg px-3 py-3 text-sm font-semibold text-[#505B54] hover:bg-[#E7EDE5]"
             >
               Home
             </Link>
             <Link
               href="/upcoming-events"
               onClick={closeMobileMenu}
-              className="flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-semibold text-[#505B54] hover:bg-[#E7EDE5]"
+              className="site-nav-link flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-semibold text-[#505B54] hover:bg-[#E7EDE5]"
             >
               <CalendarDays size={17} />
               Upcoming Events

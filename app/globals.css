@@ -184,3 +184,19 @@ a {
   background: #86C9A5;
   color: #111827;
 }
+
+/* HelpingHands navbar dark-mode contrast */
+:root[data-theme="dark"] .site-navbar {
+  background-color: rgba(17, 24, 39, 0.96) !important;
+  border-color: #374151 !important;
+}
+
+:root[data-theme="dark"] .site-nav-link {
+  color: #D1D5DB !important;
+}
+
+:root[data-theme="dark"] .site-nav-link:hover {
+  color: #86C9A5 !important;
+  background-color: #293B35;
+}
+
